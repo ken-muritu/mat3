@@ -5,8 +5,7 @@ import {
   Navigation, 
   Clock, 
   Bus, 
-  Star, 
-  Wallet,
+  
   CreditCard,
   Smartphone,
   ChevronRight,
@@ -22,11 +21,9 @@ import { useTheme } from '../context/ThemeContext'
 const nearbyMatatus = [
   {
     id: 1,
-    sacco: 'Super Metro',
+    sacco: 'Sample Sacco A',
     route: 'Thika - Nairobi CBD',
-    vehicle: 'KCB 123A',
-    driver: 'John K.',
-    rating: 4.8,
+    vehicle: 'DEMO 1',
     eta: 3,
     fare: 100,
     seats: 5,
@@ -34,11 +31,9 @@ const nearbyMatatus = [
   },
   {
     id: 2,
-    sacco: '2NK Sacco',
+    sacco: 'Sample Sacco B',
     route: 'Thika - Nairobi CBD',
-    vehicle: 'KDA 456B',
-    driver: 'Peter M.',
-    rating: 4.5,
+    vehicle: 'DEMO 2',
     eta: 7,
     fare: 100,
     seats: 8,
@@ -46,11 +41,9 @@ const nearbyMatatus = [
   },
   {
     id: 3,
-    sacco: 'Kenya Mpya',
+    sacco: 'Sample Sacco C',
     route: 'Thika - Nairobi CBD',
-    vehicle: 'KDB 789C',
-    driver: 'James O.',
-    rating: 4.6,
+    vehicle: 'DEMO 3',
     eta: 12,
     fare: 90,
     seats: 3,
@@ -59,9 +52,8 @@ const nearbyMatatus = [
 ]
 
 const paymentMethods = [
-  { id: 'mpesa', name: 'M-Pesa', icon: Smartphone, description: 'Pay with M-Pesa' },
-  { id: 'wallet', name: 'Wallet', icon: Wallet, description: 'KSh 500 balance' },
-  { id: 'card', name: 'Card', icon: CreditCard, description: 'Visa •••• 4242' },
+  { id: 'mobile', name: 'Mobile money', icon: Smartphone, description: 'Planned, not connected' },
+  { id: 'card', name: 'Card', icon: CreditCard, description: 'Planned, not connected' },
 ]
 
 const amenityIcons = {
@@ -77,7 +69,7 @@ export default function BookRide() {
   const [pickup, setPickup] = useState('')
   const [destination, setDestination] = useState('')
   const [selectedMatatu, setSelectedMatatu] = useState(null)
-  const [selectedPayment, setSelectedPayment] = useState('mpesa')
+  const [selectedPayment, setSelectedPayment] = useState('mobile')
 
   const handleSearch = (e) => {
     e.preventDefault()
@@ -97,6 +89,10 @@ export default function BookRide() {
 
   return (
     <div className={`min-h-screen ${isDark ? 'bg-surface-dark' : 'bg-gray-50'}`}>
+      <p className="bg-accent text-primary-dark text-sm font-medium text-center px-4 py-2">
+        Demo with sample matatus. No seat is reserved and no payment is taken.
+      </p>
+
       {/* Progress Steps */}
       <div className={`border-b ${isDark ? 'border-white/10 bg-surface-dark' : 'border-gray-200 bg-white'}`}>
         <div className="max-w-3xl mx-auto px-4 py-4">
@@ -222,7 +218,7 @@ export default function BookRide() {
               <span className="font-medium">{destination}</span>
             </div>
 
-            <h2 className="text-xl font-bold mb-4">Available Matatus</h2>
+            <h2 className="text-xl font-bold mb-4">Sample matatus</h2>
             
             <div className="space-y-4">
               {nearbyMatatus.map((matatu) => (
@@ -241,15 +237,6 @@ export default function BookRide() {
                         <span className="font-semibold">{matatu.sacco}</span>
                         <span className={`text-sm ${isDark ? 'text-muted-dark' : 'text-muted'}`}>
                           • {matatu.vehicle}
-                        </span>
-                      </div>
-                      <div className="flex items-center gap-3 text-sm">
-                        <span className="flex items-center gap-1">
-                          <Star className="w-4 h-4 text-accent fill-accent" />
-                          {matatu.rating}
-                        </span>
-                        <span className={isDark ? 'text-muted-dark' : 'text-muted'}>
-                          {matatu.driver}
                         </span>
                       </div>
                     </div>
@@ -295,7 +282,7 @@ export default function BookRide() {
               ← Choose different matatu
             </button>
 
-            <h2 className="text-xl font-bold mb-6">Confirm & Pay</h2>
+            <h2 className="text-xl font-bold mb-6">Confirm your seat</h2>
 
             {/* Trip Summary */}
             <div className={`p-4 rounded-xl mb-6 ${
@@ -308,7 +295,7 @@ export default function BookRide() {
                 <div>
                   <div className="font-semibold">{selectedMatatu.sacco}</div>
                   <div className={`text-sm ${isDark ? 'text-muted-dark' : 'text-muted'}`}>
-                    {selectedMatatu.vehicle} • {selectedMatatu.driver}
+                    {selectedMatatu.vehicle}
                   </div>
                 </div>
               </div>
@@ -336,7 +323,7 @@ export default function BookRide() {
             </div>
 
             {/* Payment Methods */}
-            <h3 className="font-semibold mb-3">Payment Method</h3>
+            <h3 className="font-semibold mb-3">Payment (not connected yet)</h3>
             <div className="space-y-3 mb-6">
               {paymentMethods.map((method) => (
                 <button
@@ -372,7 +359,7 @@ export default function BookRide() {
               onClick={handleConfirmBooking}
               className="w-full bg-accent hover:bg-accent-dark text-primary-dark font-semibold py-4 rounded-xl transition-colors"
             >
-              Pay KSh {selectedMatatu.fare} & Book
+              Confirm demo booking
             </button>
           </div>
         )}
@@ -384,9 +371,9 @@ export default function BookRide() {
               <CheckCircle className="w-10 h-10 text-green-600" />
             </div>
             
-            <h2 className="text-2xl font-bold mb-2">Booking Confirmed!</h2>
+            <h2 className="text-2xl font-bold mb-2">Demo booking complete</h2>
             <p className={`mb-8 ${isDark ? 'text-muted-dark' : 'text-muted'}`}>
-              Your matatu is on the way. Track it in real-time.
+              No seat has been reserved and no money has moved. This is how booking will look.
             </p>
 
             <div className={`p-6 rounded-xl mb-6 ${
@@ -411,10 +398,6 @@ export default function BookRide() {
                     <div className={isDark ? 'text-muted-dark' : 'text-muted'}>Vehicle</div>
                     <div className="font-medium">{selectedMatatu.vehicle}</div>
                   </div>
-                  <div>
-                    <div className={isDark ? 'text-muted-dark' : 'text-muted'}>Driver</div>
-                    <div className="font-medium">{selectedMatatu.driver}</div>
-                  </div>
                 </div>
               </div>
             </div>
@@ -425,11 +408,6 @@ export default function BookRide() {
                 className="flex-1 bg-primary hover:bg-primary-dark text-white font-semibold py-3 rounded-xl transition-colors"
               >
                 Track Matatu
-              </button>
-              <button className={`flex-1 font-semibold py-3 rounded-xl transition-colors ${
-                isDark ? 'bg-white/10 hover:bg-white/20' : 'bg-gray-100 hover:bg-gray-200'
-              }`}>
-                Share Trip
               </button>
             </div>
           </div>

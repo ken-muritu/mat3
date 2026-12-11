@@ -4,8 +4,8 @@ import {
   Search, 
   MapPin, 
   Clock, 
-  Star, 
-  Bus, 
+  
+  
   ArrowRight,
   Filter,
   ChevronDown,
@@ -22,9 +22,7 @@ const routes = [
     distance: '45 km',
     duration: '1hr 15min',
     fare: 'KSh 100 - 150',
-    saccos: ['Super Metro', '2NK', 'Kenya Mpya'],
     stages: ['Thika', 'Makongeni', 'Juja', 'Ruiru', 'Kahawa', 'Roysambu', 'Kasarani', 'Kencom'],
-    rating: 4.5,
     frequency: 'Every 5-10 min',
     popular: true,
   },
@@ -36,9 +34,7 @@ const routes = [
     distance: '55 km',
     duration: '1hr 30min',
     fare: 'KSh 150 - 200',
-    saccos: ['Lopha', 'Kenya Mpya'],
     stages: ['Thika', 'Makuyu', 'Kenol', "Murang'a"],
-    rating: 4.2,
     frequency: 'Every 15-20 min',
     popular: false,
   },
@@ -50,9 +46,7 @@ const routes = [
     distance: '25 km',
     duration: '45 min',
     fare: 'KSh 70 - 100',
-    saccos: ['Super Metro', 'Manchester'],
     stages: ['Ruiru', 'Kahawa West', 'Roysambu', 'Kasarani', 'Kencom'],
-    rating: 4.4,
     frequency: 'Every 5-10 min',
     popular: true,
   },
@@ -64,9 +58,7 @@ const routes = [
     distance: '35 km',
     duration: '1hr',
     fare: 'KSh 80 - 120',
-    saccos: ['2NK', 'Manchester'],
     stages: ['Juja', 'Ruiru', 'Kahawa', 'Roysambu', 'Kasarani', 'Kencom'],
-    rating: 4.3,
     frequency: 'Every 10-15 min',
     popular: true,
   },
@@ -78,9 +70,7 @@ const routes = [
     distance: '5 km',
     duration: '20 min',
     fare: 'KSh 30 - 50',
-    saccos: ['City Hoppa', 'KBS'],
     stages: ['Kencom', 'University Way', 'Museum Hill', 'Westlands'],
-    rating: 4.1,
     frequency: 'Every 3-5 min',
     popular: true,
   },
@@ -92,9 +82,7 @@ const routes = [
     distance: '15 km',
     duration: '40 min',
     fare: 'KSh 60 - 80',
-    saccos: ['Citi Hoppa', 'Double M'],
     stages: ['Kencom', 'Uhuru Highway', 'Langata Road', 'Karen'],
-    rating: 4.0,
     frequency: 'Every 10-15 min',
     popular: false,
   },
@@ -124,7 +112,7 @@ export default function Routes_() {
             Explore Routes
           </h1>
           <p className="text-lg text-white/80 mb-8 max-w-2xl">
-            Find matatu routes across Nairobi and beyond. View fares, travel times, and partner SACCOs.
+            Sample matatu routes around Nairobi and Thika. Fares and times are estimates, not checked data.
           </p>
 
           {/* Search Bar */}
@@ -222,13 +210,6 @@ export default function Routes_() {
                         ))}
                       </div>
 
-                      {/* SACCOs */}
-                      <div className="flex items-center gap-2">
-                        <Bus className={`w-4 h-4 ${isDark ? 'text-muted-dark' : 'text-muted'}`} />
-                        <span className={`text-sm ${isDark ? 'text-muted-dark' : 'text-muted'}`}>
-                          {route.saccos.join(', ')}
-                        </span>
-                      </div>
                     </div>
 
                     {/* Stats */}
@@ -244,13 +225,6 @@ export default function Routes_() {
                       <div className="text-center">
                         <div className={`text-sm ${isDark ? 'text-muted-dark' : 'text-muted'}`}>Fare</div>
                         <div className="font-semibold text-primary">{route.fare}</div>
-                      </div>
-                      <div className="text-center">
-                        <div className={`text-sm ${isDark ? 'text-muted-dark' : 'text-muted'}`}>Rating</div>
-                        <div className="flex items-center gap-1">
-                          <Star className="w-4 h-4 text-accent fill-accent" />
-                          <span className="font-semibold">{route.rating}</span>
-                        </div>
                       </div>
                       <div className="text-center">
                         <div className={`text-sm ${isDark ? 'text-muted-dark' : 'text-muted'}`}>Frequency</div>
@@ -289,16 +263,16 @@ export default function Routes_() {
       {/* Coming Soon */}
       <section className={`py-12 ${isDark ? 'bg-white/5' : 'bg-gray-100'}`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-2xl font-bold mb-4">More Routes Coming Soon</h2>
+          <h2 className="text-2xl font-bold mb-4">More routes to add</h2>
           <p className={`mb-6 ${isDark ? 'text-muted-dark' : 'text-muted'}`}>
-            We're expanding to cover all major routes in Nairobi and beyond. 
-            Mombasa Road, Ngong Road, Waiyaki Way, and inter-county routes coming soon!
+            Mombasa Road, Ngong Road, Waiyaki Way and inter-county routes 
+            are not listed yet.
           </p>
           <Link
             to="/about"
             className="inline-flex items-center gap-2 text-primary hover:text-primary-dark font-semibold"
           >
-            Learn about our expansion plans
+            See where the project stands
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>

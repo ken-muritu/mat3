@@ -1,3 +1,5 @@
+> **Planning document.** It describes the intended product. Partners, figures, features and endpoints here are goals or examples, not things that exist. See the [README](../README.md) for the current state.
+
 # Contributing to Ma3
 
 Thank you for your interest in contributing to Ma3! This document provides guidelines and instructions for contributing to the project.

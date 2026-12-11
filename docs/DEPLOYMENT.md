@@ -1,3 +1,5 @@
+> **Planning document.** It describes the intended product. Partners, figures, features and endpoints here are goals or examples, not things that exist. See the [README](../README.md) for the current state.
+
 # Ma3 - Deployment Guide
 
 This guide covers deploying the Ma3 web application to Vercel, Firebase Hosting, and building/installing the Android APK.

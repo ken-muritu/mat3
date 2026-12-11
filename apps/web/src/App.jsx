@@ -8,7 +8,6 @@ import Routes_ from './pages/Routes'
 import BookRide from './pages/BookRide'
 import Safety from './pages/Safety'
 import Tracking from './pages/Tracking'
-import Download from './pages/Download'
 
 function App() {
   const { isDark } = useTheme()
@@ -26,7 +25,7 @@ function App() {
           <Route path="/book" element={<BookRide />} />
           <Route path="/safety" element={<Safety />} />
           <Route path="/tracking" element={<Tracking />} />
-          <Route path="/download" element={<Download />} />
+          <Route path="*" element={<Home />} />
         </Routes>
       </main>
       <Footer />

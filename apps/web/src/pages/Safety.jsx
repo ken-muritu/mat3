@@ -3,77 +3,58 @@ import { Link } from 'react-router-dom'
 import { 
   Shield, 
   Phone, 
-  MapPin, 
+  
   Users, 
   AlertTriangle,
   Eye,
   Share2,
-  CheckCircle,
-  Star,
-  Clock,
-  ChevronRight
+  CheckCircle
 } from 'lucide-react'
 import { useTheme } from '../context/ThemeContext'
 
 const safetyFeatures = [
   {
     icon: AlertTriangle,
-    title: 'SOS Emergency Button',
-    description: 'One-tap emergency alert that notifies your contacts and our safety team with your live location.',
+    title: 'SOS Button',
+    description: 'Planned: alert your chosen contacts with your location. It does not work yet.',
     color: 'text-red-500',
     bgColor: 'bg-red-500/10',
   },
   {
     icon: Share2,
     title: 'Trip Sharing',
-    description: 'Share your trip details and live location with family and friends for peace of mind.',
+    description: 'Planned: send family or friends a link to follow your trip.',
     color: 'text-primary',
     bgColor: 'bg-primary/10',
   },
   {
     icon: Eye,
-    title: 'Real-Time Tracking',
-    description: 'Track your matatu in real-time throughout your journey with GPS precision.',
+    title: 'Live Tracking',
+    description: 'Planned: see your vehicle move on the map. Today the tracking page shows a sample trip.',
     color: 'text-accent',
     bgColor: 'bg-accent/10',
   },
   {
     icon: Users,
-    title: 'Verified Drivers',
-    description: 'All drivers undergo background checks and are verified by their SACCOs.',
+    title: 'Driver and Vehicle Details',
+    description: 'Planned: see who is driving and the vehicle registration before you board.',
     color: 'text-green-500',
     bgColor: 'bg-green-500/10',
-  },
-  {
-    icon: Star,
-    title: 'Rating System',
-    description: 'Rate your trips and drivers. Low-rated drivers are reviewed and suspended if necessary.',
-    color: 'text-yellow-500',
-    bgColor: 'bg-yellow-500/10',
-  },
-  {
-    icon: Shield,
-    title: 'Insurance Coverage',
-    description: 'Every trip includes passenger insurance coverage up to KSh 5 million.',
-    color: 'text-blue-500',
-    bgColor: 'bg-blue-500/10',
   },
 ]
 
 const emergencyContacts = [
-  { name: 'Police Emergency', number: '999', description: 'Kenya Police Service' },
-  { name: 'Ambulance', number: '114', description: 'Emergency Medical Services' },
-  { name: 'NTSA Hotline', number: '0800 723 323', description: 'Report traffic violations' },
-  { name: 'Ma3 Support', number: '+254 700 MA3 APP', description: '24/7 customer support' },
+  { name: 'Emergency', number: '999', description: 'Police, fire and ambulance' },
+  { name: 'Emergency', number: '112', description: 'Also reaches emergency services' },
 ]
 
 const safetyTips = [
-  'Always verify the vehicle registration matches your booking',
-  'Share your trip with a trusted contact before boarding',
+  'Note the vehicle registration before you board',
+  'Tell someone you trust where you are going before boarding',
   'Sit near the door when possible for easy exit',
   'Keep your valuables secure and out of sight',
   'Trust your instincts - if something feels wrong, don\'t board',
-  'Report any safety concerns immediately through the app',
+  'Report serious concerns to the police and the SACCO',
 ]
 
 export default function Safety() {
@@ -88,11 +69,11 @@ export default function Safety() {
             <Shield className="w-10 h-10 text-white" />
           </div>
           <h1 className="text-3xl md:text-4xl font-bold text-white mb-4">
-            Your Safety is Our Priority
+            Staying safe on the road
           </h1>
           <p className="text-lg text-white/80 max-w-2xl mx-auto">
-            Ma3 is built with safety at its core. From verified drivers to real-time tracking, 
-            we've implemented multiple layers of protection for every journey.
+            Ma3 is still in development, so it cannot protect a trip yet. Here is what we plan, 
+            who to call today, and habits that help.
           </p>
         </div>
       </section>
@@ -176,43 +157,6 @@ export default function Safety() {
         </div>
       </section>
 
-      {/* Insurance Banner */}
-      <section className="py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="hero-gradient rounded-3xl p-8 md:p-12 text-center">
-            <Shield className="w-16 h-16 text-white mx-auto mb-6" />
-            <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">
-              You're Protected on Every Trip
-            </h2>
-            <p className="text-white/80 max-w-2xl mx-auto mb-8">
-              Every journey with Ma3 includes comprehensive passenger insurance 
-              coverage up to KSh 5 million, giving you peace of mind on the road.
-            </p>
-            <Link
-              to="/book"
-              className="inline-flex items-center gap-2 bg-accent hover:bg-accent-dark text-primary-dark font-semibold px-8 py-4 rounded-full transition-all"
-            >
-              Book a Safe Ride
-              <ChevronRight className="w-5 h-5" />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Report Section */}
-      <section className={`py-16 ${isDark ? 'bg-white/5' : 'bg-gray-100'}`}>
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <AlertTriangle className="w-12 h-12 text-yellow-500 mx-auto mb-6" />
-          <h2 className="text-2xl font-bold mb-4">Report a Safety Concern</h2>
-          <p className={`mb-8 ${isDark ? 'text-muted-dark' : 'text-muted'}`}>
-            If you've experienced or witnessed any safety issues during your trip, 
-            please report it immediately. All reports are taken seriously and investigated.
-          </p>
-          <button className="bg-yellow-500 hover:bg-yellow-600 text-black font-semibold px-8 py-4 rounded-full transition-all">
-            Report an Issue
-          </button>
-        </div>
-      </section>
     </div>
   )
 }

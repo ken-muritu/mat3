@@ -3,11 +3,9 @@ import {
   MapPin, 
   Navigation, 
   Clock, 
-  Phone, 
-  Share2, 
-  AlertTriangle,
+  
+  
   Bus,
-  Star,
   User,
   CheckCircle
 } from 'lucide-react'
@@ -16,13 +14,10 @@ import { useTheme } from '../context/ThemeContext'
 const mockTrip = {
   id: 'TRIP-001',
   status: 'in_transit',
-  sacco: 'Super Metro',
-  vehicle: 'KCB 123A',
+  sacco: 'Sample Sacco A',
+  vehicle: 'DEMO 1',
   driver: {
-    name: 'John Kamau',
-    phone: '+254 712 345 678',
-    rating: 4.8,
-    trips: 1250,
+    name: 'Sample driver',
   },
   route: 'Thika - Nairobi CBD',
   pickup: 'Thika Town Stage',
@@ -72,6 +67,9 @@ export default function Tracking() {
 
   return (
     <div className={`min-h-screen ${isDark ? 'bg-surface-dark' : 'bg-gray-50'}`}>
+      <p className="bg-accent text-primary-dark text-sm font-medium text-center px-4 py-2">
+        Sample trip with made-up data. No vehicle is being tracked.
+      </p>
       {/* Map Section with Static Map */}
       <div className="h-80 relative">
         <img
@@ -193,13 +191,6 @@ export default function Tracking() {
                 </div>
                 <div>
                   <div className="font-semibold">{trip.driver.name}</div>
-                  <div className="flex items-center gap-1 text-sm">
-                    <Star className="w-4 h-4 text-accent fill-accent" />
-                    <span>{trip.driver.rating}</span>
-                    <span className={isDark ? 'text-muted-dark' : 'text-muted'}>
-                      • {trip.driver.trips} trips
-                    </span>
-                  </div>
                 </div>
               </div>
 
@@ -215,33 +206,14 @@ export default function Tracking() {
                 </div>
               </div>
 
-              <button className="w-full flex items-center justify-center gap-2 bg-primary hover:bg-primary-dark text-white font-semibold py-3 rounded-xl transition-colors">
-                <Phone className="w-5 h-5" />
-                Call Driver
-              </button>
             </div>
 
             {/* Actions */}
-            <div className={`rounded-2xl p-6 ${isDark ? 'bg-white/5 border border-white/10' : 'bg-white border border-gray-200'}`}>
-              <h2 className="text-lg font-semibold mb-4">Quick Actions</h2>
-              
-              <div className="space-y-3">
-                <button className="w-full flex items-center gap-3 p-3 rounded-xl bg-blue-500/10 text-blue-500 hover:bg-blue-500/20 transition-colors">
-                  <Share2 className="w-5 h-5" />
-                  <span className="font-medium">Share Trip</span>
-                </button>
-                <button className="w-full flex items-center gap-3 p-3 rounded-xl bg-red-500/10 text-red-500 hover:bg-red-500/20 transition-colors">
-                  <AlertTriangle className="w-5 h-5" />
-                  <span className="font-medium">Emergency SOS</span>
-                </button>
-              </div>
-            </div>
-
             {/* Fare */}
             <div className={`rounded-2xl p-6 ${isDark ? 'bg-primary/20' : 'bg-primary/10'}`}>
-              <div className={`text-sm ${isDark ? 'text-muted-dark' : 'text-muted'}`}>Total Fare</div>
+              <div className={`text-sm ${isDark ? 'text-muted-dark' : 'text-muted'}`}>Sample fare</div>
               <div className="text-3xl font-bold text-primary">KSh {trip.fare}</div>
-              <div className={`text-sm ${isDark ? 'text-muted-dark' : 'text-muted'}`}>Paid via M-Pesa</div>
+              <div className={`text-sm ${isDark ? 'text-muted-dark' : 'text-muted'}`}>Demo trip: nothing was paid</div>
             </div>
           </div>
         </div>

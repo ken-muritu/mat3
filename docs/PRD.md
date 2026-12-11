@@ -1,3 +1,5 @@
+> **Planning document.** It describes the intended product. Partners, figures, features and endpoints here are goals or examples, not things that exist. See the [README](../README.md) for the current state.
+
 # MA3
 ## Product Requirements Document (PRD)
 ### Digital Transformation of Kenya's Matatu Sector

@@ -6,10 +6,7 @@ import {
   Users, 
   Shield, 
   Zap,
-  ArrowRight,
-  CheckCircle,
-  Building,
-  TrendingUp
+  ArrowRight
 } from 'lucide-react'
 import { useTheme } from '../context/ThemeContext'
 
@@ -17,37 +14,29 @@ const values = [
   {
     icon: Shield,
     title: 'Safety First',
-    description: 'Every feature we build prioritizes passenger and driver safety above all else.',
+    description: 'Passenger and driver safety comes first when we decide what to build.',
   },
   {
     icon: Users,
-    title: 'Community Driven',
-    description: 'We work hand-in-hand with SACCOs, drivers, and passengers to build what matters.',
+    title: 'Built With Riders',
+    description: 'We want riders, drivers and SACCOs to shape it.',
   },
   {
     icon: Zap,
     title: 'Innovation',
-    description: 'We leverage cutting-edge technology to solve real problems in public transport.',
+    description: 'Use technology only where it fixes a real problem on the road.',
   },
   {
     icon: Heart,
     title: 'Accessibility',
-    description: 'Affordable, inclusive transport for all Kenyans, regardless of location or income.',
+    description: 'It has to work on an ordinary phone and stay affordable.',
   },
 ]
 
-const milestones = [
-  { year: '2024', title: 'Idea Born', description: 'Ma3 concept developed to address transport challenges' },
-  { year: '2025', title: 'Development', description: 'Platform development and SACCO partnerships initiated' },
-  { year: '2026', title: 'Pilot Launch', description: 'Launch on Thika Road corridor with 5+ partner SACCOs' },
-  { year: '2027', title: 'National Expansion', description: 'Expand to all major Kenyan cities and inter-county routes' },
-]
-
-const team = [
-  { name: 'Leadership Team', role: 'Experienced entrepreneurs and transport experts' },
-  { name: 'Engineering', role: 'World-class developers building for scale' },
-  { name: 'Operations', role: 'On-ground teams ensuring seamless service' },
-  { name: 'Partnerships', role: 'Building relationships with SACCOs nationwide' },
+const roadmap = [
+  { stage: 'Now', title: 'Web demo', description: 'Browse sample routes, walk through a booking and see a sample trip' },
+  { stage: 'Next', title: 'Real routes and bookings', description: 'Checked route and fare data, accounts and real seat booking' },
+  { stage: 'Later', title: 'Payments and live tracking', description: 'Mobile payments and vehicle positions, once operators are on board' },
 ]
 
 export default function About() {
@@ -64,13 +53,13 @@ export default function About() {
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
             <h1 className="text-4xl md:text-5xl font-bold text-white mb-6">
-              Transforming Kenya's
+              The matatu trip,
               <br />
-              <span className="text-accent">Public Transport</span>
+              <span className="text-accent">in one place</span>
             </h1>
             <p className="text-xl text-white/80 mb-8">
-              We're on a mission to digitize Kenya's matatu sector, making travel safer, 
-              more convenient, and more efficient for millions of Kenyans.
+              Ma3 is a product in development for finding a route, booking a seat and 
+              following your matatu. This site is an early demo.
             </p>
             <div className="flex items-center gap-4">
               <Link
@@ -95,10 +84,8 @@ export default function About() {
               </div>
               <h2 className="text-2xl font-bold mb-4">Our Mission</h2>
               <p className={isDark ? 'text-muted-dark' : 'text-muted'}>
-                To become Kenya's leading digital transport platform, revolutionizing the matatu 
-                experience through technology while preserving the cultural essence and economic 
-                structure of the SACCO system. We aim to make every matatu ride safe, predictable, 
-                and cashless.
+                Make a matatu ride easier to plan and safer to take, while keeping what makes 
+                matatus matatus and working with the SACCO system, not around it.
               </p>
             </div>
             
@@ -108,9 +95,8 @@ export default function About() {
               </div>
               <h2 className="text-2xl font-bold mb-4">Our Vision</h2>
               <p className={isDark ? 'text-muted-dark' : 'text-muted'}>
-                A Kenya where every person can travel by matatu with confidence—knowing their ride 
-                is safe, their payment is secure, and their time is valued. We envision a future 
-                where technology empowers both passengers and operators to thrive together.
+                You know when your matatu is coming, what it costs and that you have a seat, 
+                before you leave the house.
               </p>
             </div>
           </div>
@@ -123,19 +109,18 @@ export default function About() {
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold mb-4">The Problem We're Solving</h2>
             <p className={`text-lg max-w-2xl mx-auto ${isDark ? 'text-muted-dark' : 'text-muted'}`}>
-              Kenya's matatu sector serves 70% of Nairobi's 4.5 million residents daily, 
-              yet faces significant challenges.
+              Familiar frustrations for anyone who travels by matatu.
             </p>
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
               { title: 'Unpredictable Wait Times', desc: 'No visibility into when the next matatu will arrive' },
-              { title: 'Safety Concerns', desc: '4,000+ annual road fatalities, limited driver accountability' },
+              { title: 'Safety Concerns', desc: 'Little way to know who is driving or to raise a concern' },
               { title: 'Cash Handling Issues', desc: 'Disputes over change, risk of theft, payment friction' },
               { title: 'Route Uncertainty', desc: 'First-time users struggle to identify correct routes' },
               { title: 'No Accountability', desc: 'Limited recourse for passenger complaints' },
-              { title: 'Revenue Leakage', desc: 'SACCOs lose 15-30% of revenue to underreporting' },
+              { title: 'Revenue Leakage', desc: 'Cash collection is hard for operators to reconcile' },
             ].map((problem, index) => (
               <div
                 key={index}
@@ -177,9 +162,9 @@ export default function About() {
       <section className={`py-20 ${isDark ? 'bg-white/5' : 'bg-gray-50'}`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Our Journey</h2>
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">Where it stands</h2>
             <p className={`text-lg max-w-2xl mx-auto ${isDark ? 'text-muted-dark' : 'text-muted'}`}>
-              From idea to national impact—our roadmap to transforming Kenya's transport.
+              What exists today and what comes after.
             </p>
           </div>
 
@@ -188,9 +173,9 @@ export default function About() {
             <div className="hidden md:block absolute left-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-primary via-accent to-primary" />
             
             <div className="space-y-12">
-              {milestones.map((milestone, index) => (
+              {roadmap.map((milestone, index) => (
                 <div
-                  key={milestone.year}
+                  key={milestone.stage}
                   className={`relative flex items-center ${
                     index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'
                   }`}
@@ -199,7 +184,7 @@ export default function About() {
                     <div className={`p-6 rounded-xl inline-block ${
                       isDark ? 'bg-surface-dark border border-white/10' : 'bg-white shadow-lg'
                     }`}>
-                      <div className="text-accent font-bold text-lg mb-1">{milestone.year}</div>
+                      <div className="text-accent font-bold text-lg mb-1">{milestone.stage}</div>
                       <h3 className="font-semibold text-xl mb-2">{milestone.title}</h3>
                       <p className={isDark ? 'text-muted-dark' : 'text-muted'}>{milestone.description}</p>
                     </div>
@@ -216,60 +201,23 @@ export default function About() {
         </div>
       </section>
 
-      {/* Impact Goals */}
-      <section className={`py-20 ${isDark ? 'bg-surface-dark' : 'bg-white'}`}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Our Impact Goals</h2>
-            <p className={`text-lg max-w-2xl mx-auto ${isDark ? 'text-muted-dark' : 'text-muted'}`}>
-              We're not just building a business—we're creating lasting social impact.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {[
-              { value: '30%', label: 'Reduction in matatu-related incidents' },
-              { value: '100K+', label: 'Jobs for drivers and conductors' },
-              { value: '2M+', label: 'Active users by 2027' },
-              { value: '20%', label: 'Reduction in urban congestion' },
-            ].map((goal, index) => (
-              <div
-                key={index}
-                className={`p-6 rounded-xl text-center ${
-                  isDark ? 'bg-white/5 border border-white/10' : 'bg-gray-50'
-                }`}
-              >
-                <div className="text-4xl font-bold text-primary mb-2">{goal.value}</div>
-                <p className={isDark ? 'text-muted-dark' : 'text-muted'}>{goal.label}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* CTA */}
       <section className="py-20 hero-gradient">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
-            Join the Movement
+            Ride matatus? Run one?
           </h2>
           <p className="text-lg text-white/80 mb-8">
-            Whether you're a passenger, driver, or SACCO, there's a place for you in Kenya's transport revolution.
+            Try the demo and see what the finished trip should feel like.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               to="/book"
               className="inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent-dark text-primary-dark font-semibold px-8 py-4 rounded-full transition-all"
             >
-              Start Riding
+              Try the demo
               <ArrowRight className="w-5 h-5" />
             </Link>
-            <a
-              href="mailto:partners@matatuconnect.co.ke"
-              className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold px-8 py-4 rounded-full transition-all border border-white/20"
-            >
-              Partner With Us
-            </a>
           </div>
         </div>
       </section>

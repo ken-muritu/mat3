@@ -1,3 +1,5 @@
+> **Planning document.** It describes the intended product. Partners, figures, features and endpoints here are goals or examples, not things that exist. See the [README](../README.md) for the current state.
+
 # Ma3 - Integration Guide
 
 This guide covers integrating third-party services to make Ma3 fully functional. We focus on free tiers and open-source alternatives.

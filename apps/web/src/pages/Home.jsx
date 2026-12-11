@@ -6,14 +6,13 @@ import {
   Shield, 
   Clock, 
   Star, 
-  Users, 
+  
   Bus, 
   ArrowRight,
   CheckCircle,
   Smartphone,
   CreditCard,
-  Map,
-  Download
+  Map
 } from 'lucide-react'
 import { useTheme } from '../context/ThemeContext'
 
@@ -21,65 +20,58 @@ const features = [
   {
     icon: Navigation,
     title: 'Real-Time Tracking',
-    description: 'Track your matatu live on the map. Know exactly when it will arrive at your stage.',
+    description: 'See where your matatu is and when it should reach your stage. The map view is a demo today.',
   },
   {
     icon: Wallet,
-    title: 'Cashless Payments',
-    description: 'Pay with M-Pesa, Airtel Money, or your wallet. No more cash hassles.',
+    title: 'Cashless Fares',
+    description: 'Pay the fare from your phone. Payments are planned and not connected yet.',
   },
   {
     icon: Clock,
     title: 'Advance Booking',
-    description: 'Book your seat in advance for inter-county trips. Guaranteed space.',
+    description: 'Pick a matatu and hold a seat before you reach the stage. Try the demo booking.',
   },
   {
     icon: Shield,
     title: 'Safety First',
-    description: 'SOS button, trip sharing, verified drivers, and comprehensive insurance.',
+    description: 'Trip sharing and an SOS button are planned. Neither works yet.',
   },
   {
     icon: Map,
     title: 'Route Discovery',
-    description: 'Find the best route to your destination. Compare fares and travel times.',
+    description: 'Browse sample routes and compare indicative fares and travel times.',
   },
   {
     icon: Star,
-    title: 'Ratings & Reviews',
-    description: 'Rate your trip and help improve the service. Read reviews before booking.',
+    title: 'Rider Feedback',
+    description: 'Rating a trip after you ride is planned.',
   },
-]
-
-const stats = [
-  { value: '500K+', label: 'Active Users', icon: Users },
-  { value: '100K+', label: 'Daily Rides', icon: Bus },
-  { value: '50+', label: 'Partner SACCOs', icon: CheckCircle },
-  { value: '100+', label: 'Routes Covered', icon: Map },
 ]
 
 const howItWorks = [
   {
     step: 1,
     title: 'Enter Your Destination',
-    description: 'Tell us where you want to go. We\'ll find the best matatu routes for you.',
+    description: 'Say where you are going and see sample matatu options.',
     icon: MapPin,
   },
   {
     step: 2,
     title: 'Choose Your Ride',
-    description: 'Compare matatus by ETA, fare, ratings, and amenities. Pick the best one.',
+    description: 'Compare matatus by arrival time, fare and amenities.',
     icon: Bus,
   },
   {
     step: 3,
-    title: 'Pay Cashlessly',
-    description: 'Pay instantly with M-Pesa or your wallet. No cash needed.',
+    title: 'Pay',
+    description: 'Mobile payment is planned. The demo takes no money.',
     icon: CreditCard,
   },
   {
     step: 4,
     title: 'Track & Ride',
-    description: 'Track your matatu in real-time. Get notified when it arrives.',
+    description: 'Follow the trip on screen. The demo shows a sample journey.',
     icon: Smartphone,
   },
 ]
@@ -103,7 +95,7 @@ export default function Home() {
             <div className="text-white">
               <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full mb-6">
                 <span className="w-2 h-2 bg-accent rounded-full animate-pulse" />
-                <span className="text-sm font-medium">Now available in Nairobi & Thika</span>
+                <span className="text-sm font-medium">In development: starting with Nairobi and Thika</span>
               </div>
               
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
@@ -113,8 +105,8 @@ export default function Home() {
               </h1>
               
               <p className="text-lg md:text-xl text-white/80 mb-8 max-w-lg">
-                Book rides, track matatus in real-time, and pay cashlessly. 
-                Kenya's smartest way to travel by matatu.
+                One place to find a route, hold a seat and follow your matatu. 
+                We are building it now, and you can try the demo.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4 mb-12">
@@ -122,7 +114,7 @@ export default function Home() {
                   to="/book"
                   className="inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent-dark text-primary-dark font-semibold px-8 py-4 rounded-full transition-all hover:shadow-xl hover:-translate-y-1"
                 >
-                  Book a Ride
+                  Try a demo booking
                   <ArrowRight className="w-5 h-5" />
                 </Link>
                 <Link
@@ -133,15 +125,6 @@ export default function Home() {
                 </Link>
               </div>
 
-              {/* Quick Stats */}
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                {stats.map((stat) => (
-                  <div key={stat.label} className="text-center">
-                    <div className="text-2xl md:text-3xl font-bold text-accent">{stat.value}</div>
-                    <div className="text-sm text-white/70">{stat.label}</div>
-                  </div>
-                ))}
-              </div>
             </div>
 
             {/* Right Content - App Preview */}
@@ -155,7 +138,7 @@ export default function Home() {
                       <div className="flex items-center justify-between mb-8">
                         <div className="text-white">
                           <div className="text-sm opacity-70">Good morning</div>
-                          <div className="font-semibold">John Kamau</div>
+                          <div className="font-semibold">Demo rider</div>
                         </div>
                         <div className="w-10 h-10 bg-white/20 rounded-full" />
                       </div>
@@ -177,7 +160,7 @@ export default function Home() {
                                 <Bus className="w-5 h-5 text-primary-dark" />
                               </div>
                               <div className="flex-1">
-                                <div className="text-white font-medium text-sm">Super Metro</div>
+                                <div className="text-white font-medium text-sm">Sample Sacco</div>
                                 <div className="text-white/70 text-xs">{i * 3} min away</div>
                               </div>
                               <div className="text-accent font-semibold">KSh 100</div>
@@ -196,8 +179,8 @@ export default function Home() {
                       <CheckCircle className="w-6 h-6 text-green-600" />
                     </div>
                     <div>
-                      <div className="font-semibold text-gray-800">Ride Confirmed</div>
-                      <div className="text-sm text-gray-500">Arriving in 5 min</div>
+                      <div className="font-semibold text-gray-800">Seat held</div>
+                      <div className="text-sm text-gray-500">Demo booking</div>
                     </div>
                   </div>
                 </div>
@@ -208,8 +191,8 @@ export default function Home() {
                       <Wallet className="w-6 h-6 text-accent-dark" />
                     </div>
                     <div>
-                      <div className="font-semibold text-gray-800">Payment Sent</div>
-                      <div className="text-sm text-gray-500">KSh 150 via M-Pesa</div>
+                      <div className="font-semibold text-gray-800">No payment taken</div>
+                      <div className="text-sm text-gray-500">Sample screen</div>
                     </div>
                   </div>
                 </div>
@@ -224,10 +207,10 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold mb-4">
-              Why Choose <span className="text-primary">Matatu</span><span className="text-accent">Connect</span>?
+              What <span className="text-primary">Ma</span><span className="text-accent">3</span> is for
             </h2>
             <p className={`text-lg max-w-2xl mx-auto ${isDark ? 'text-muted-dark' : 'text-muted'}`}>
-              We're transforming how Kenyans travel by matatu with technology that puts you in control.
+              The whole matatu trip in one place. Some of it you can try as a demo; the rest is still to come.
             </p>
           </div>
 
@@ -261,7 +244,7 @@ export default function Home() {
               How It Works
             </h2>
             <p className={`text-lg max-w-2xl mx-auto ${isDark ? 'text-muted-dark' : 'text-muted'}`}>
-              Getting a ride is as easy as 1-2-3-4. Here's how to get started.
+              The trip we are building, in four steps.
             </p>
           </div>
 
@@ -295,25 +278,18 @@ export default function Home() {
       <section className="py-20 hero-gradient">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
-            Ready to Transform Your Commute?
+            Try the demo
           </h2>
           <p className="text-lg text-white/80 mb-8 max-w-2xl mx-auto">
-            Join thousands of Kenyans who are already enjoying smarter, safer, and more convenient matatu travel.
+            Walk through a booking with sample matatus. No seat is reserved and no money moves.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               to="/book"
               className="inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent-dark text-primary-dark font-semibold px-8 py-4 rounded-full transition-all hover:shadow-xl"
             >
-              Get Started Now
+              Book a demo ride
               <ArrowRight className="w-5 h-5" />
-            </Link>
-            <Link
-              to="/download"
-              className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 backdrop-blur-sm text-white font-semibold px-8 py-4 rounded-full transition-all border border-white/20"
-            >
-              <Download className="w-5 h-5" />
-              Download App
             </Link>
           </div>
         </div>
